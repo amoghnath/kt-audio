@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.kt.audio.capture</string>
+    <key>CFBundleName</key>
+    <string>KT Audio</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Record your voice in a local KT recording when you select the microphone.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Include the sound from your Mac, including other participants, in a local KT recording.</string>
+</dict>
+</plist>
