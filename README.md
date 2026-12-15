@@ -6,7 +6,9 @@ Record a meeting on your Mac, read the transcript, and replay any passage by tim
 
 ## 1. Install
 
-You’ll need an **Apple silicon Mac** running **macOS 14.4 or later**, [Homebrew](https://brew.sh/) and access to this repository. If you haven’t installed Apple’s command line tools, run `xcode-select --install` first.
+You’ll need an **Apple silicon Mac** running **macOS 14.4 or later**, [Homebrew](https://brew.sh/) and access to this repository. 
+
+If you haven’t installed Apple’s command line tools, run `xcode-select --install` first.
 
 Open Terminal and run these commands. The installer downloads about 550 MiB of speech models.
 
