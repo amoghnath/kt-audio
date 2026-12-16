@@ -18,6 +18,7 @@ CAPTURE = BASE / "bin/kt-capture"
 ASR = BASE / "bin/kt-asr"
 MODEL = BASE / "models/ggml-dragonfly-q5_0.bin"
 VAD = BASE / "models/ggml-silero-v6.2.0.bin"
+MEMO_SYNC_APP = Path.home() / "Applications/KT Memo Sync.app"
 FFMPEG = ["ffmpeg", "-nostdin", "-v", "error", "-protocol_whitelist", "file,pipe"]
 
 
@@ -269,12 +270,17 @@ def main():
                        help="number from 'kt list', unique title fragment or latest" +
                             (", or a local file to import" if p is tr else ""))
     commands.add_parser("list", help="list recordings, newest first")
+    commands.add_parser("memos", help="set up, change or stop automatic copies from Apple Voice Memos")
     commands.add_parser("doctor", help="check local tools and microphone status without recording")
     args = parser.parse_args()
     if not args.cmd:
         parser.print_help()
     elif args.cmd == "doctor":
         doctor()
+    elif args.cmd == "memos":
+        if not MEMO_SYNC_APP.is_dir():
+            raise Error("KT Memo Sync is missing. Run install.sh again.")
+        subprocess.run(["open", MEMO_SYNC_APP], check=True)
     elif args.cmd == "check":
         if args.source != "system":
             print("Speak into the microphone.", flush=True)

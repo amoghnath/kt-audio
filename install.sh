@@ -54,4 +54,17 @@ for filename in ggml-dragonfly-q5_0.bin ggml-silero-v6.2.0.bin; do
     fi
 done
 if [[ ! -L "$link" ]]; then ln -s "$app/kt" "$link"; fi
+
+memo_sync_app="$HOME/Applications/KT Memo Sync.app"
+# Rebuilding changes the signature, so macOS may ask for folder access again.
+if [[ MemoSync.swift -nt "$memo_sync_app/Contents/MacOS/KT-Memo-Sync" ]]; then
+    ./build-memos.sh
+    mkdir -p "$HOME/Applications"
+    ditto ".build/KT Memo Sync.app" "$memo_sync_app"
+fi
+
 echo "Installed $link"
+if [[ ":$PATH:" != *":$prefix/bin:"* ]]; then
+    echo "To use kt, run this once and open a new terminal:"
+    echo "  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.zshrc"
+fi
