@@ -173,7 +173,7 @@ def record(args):
 def decode(audio, args, txt, srt):
     """Stream FFmpeg into one model process. Flush each passage to disk."""
     cmd = FFMPEG + ["-i", audio, "-map", "0:a:0", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
-    engine = [ASR, MODEL, VAD, args.lang, args.prompt]
+    engine = [ASR, MODEL, VAD, args.lang, ""]
     total = stamp(duration(audio))
     count = 0
     with subprocess.Popen(cmd, stdout=subprocess.PIPE) as ff:
@@ -260,7 +260,6 @@ def main():
     for p in [rec, tr]:
         p.add_argument("-l", "--lang", choices=["auto", "te", "hi", "en"], default="auto",
                        help="main language, including mixed English (default: auto per passage)")
-        p.add_argument("--prompt", default="", help="spelling hints, e.g. 'SQLite, Redis, GraphQL'")
     play = commands.add_parser("play", help="play a recording (default latest)")
     play.add_argument("--from", dest="start", type=position, default=0, help="start at seconds, MM:SS, or HH:MM:SS")
     play.add_argument("--speed", type=float, default=1, help="playback speed from 0.5 to 2")

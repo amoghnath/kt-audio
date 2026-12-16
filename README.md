@@ -47,7 +47,6 @@ If the folder is not already open, press **Shift + Command + G** and paste `~/Li
 ## Troubleshooting
 
 - **No sound:** allow your terminal under **System Settings > Privacy & Security**, in both **Microphone** and **Screen & System Audio Recording**.
-- **Wrong technical terms:** `kt transcribe --prompt "SQLite, Redis, Nuxt"`
 - **GPU error:** `KT_CPU=1 kt transcribe`
 - **More options:** `kt --help`
 
